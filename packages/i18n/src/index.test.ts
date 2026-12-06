@@ -22,14 +22,16 @@ it.each([["cs-CZ", "cs"], ["fr-CA", "fr"], ["tr-TR", "tr"], ["vi-VN", "vi"]] as 
 );
 
 describe("resolveLocale", () => {
-  it("uses the first supported browser language and falls back to English", () => {
+  it("uses the first supported browser language and falls back to Ukrainian", () => {
     expect(resolveLocale("system", ["zh-CN", "en-US"])).toBe("zh-CN");
     expect(resolveLocale("system", ["zh-Hans"])).toBe("zh-CN");
     expect(resolveLocale("system", ["en-US"])).toBe("en");
     expect(resolveLocale("system", ["de-DE", "vi-VN", "en"])).toBe("vi");
     expect(resolveLocale("system", ["tr-TR", "zh-CN"])).toBe("tr");
     expect(resolveLocale("system", ["en-GB", "zh-CN"])).toBe("en");
-    expect(resolveLocale("system", [])).toBe("en");
+    expect(resolveLocale("system", [])).toBe("uk");
+    expect(resolveLocale("system", ["uk-UA", "en-US"])).toBe("uk");
+    expect(resolveLocale("system", ["ru-RU"])).toBe("uk");
   });
 
   it("honours an explicit preference over the system", () => {
@@ -39,6 +41,11 @@ describe("resolveLocale", () => {
 });
 
 describe("languageStore", () => {
+  it("starts in Ukrainian when nothing is saved, whatever the browser language", () => {
+    initLanguage({ storage: memoryStorage(), systemLanguages: ["en-US"] });
+    expect(languageStore.getSnapshot()).toEqual({ preference: "uk", locale: "uk" });
+  });
+
   it("persists, notifies and exposes the resolved locale", () => {
     const storage = memoryStorage();
     initLanguage({ storage, systemLanguages: ["en-US"] });
@@ -77,7 +84,7 @@ describe("languageStore", () => {
       systemLanguages: ["en-US"],
       forcedLocale: "zh-CN",
     });
-    expect(languageStore.getSnapshot()).toEqual({ preference: "system", locale: "zh-CN" });
+    expect(languageStore.getSnapshot()).toEqual({ preference: "uk", locale: "zh-CN" });
   });
 });
 

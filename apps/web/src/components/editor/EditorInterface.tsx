@@ -1,3 +1,4 @@
+import { EduFeatures } from "../../edu/features";
 import { TimelineImportDialog } from "./TimelineImportDialog";
 import { InterchangeExportReportDialog } from "./InterchangeExportReportDialog";
 import { InterchangeExportDialog } from "./InterchangeExportDialog";
@@ -748,7 +749,7 @@ export const EditorInterface: React.FC = () => {
       {compact && !phone && (
         <nav aria-label={t("Editor workspace")} className="editor-workspace-tabs">
           {([
-            ["timeline", "Timeline"], ["media", "Media"], ["inspector", "Edit"], ["chat", "AI"],
+            ["timeline", "Timeline"], ["media", "Media"], ["inspector", "Edit"], ...(EduFeatures.ai ? [["chat", "AI"] as const] : []),
           ] as const).map(([panel, label]) => (
             <ShadcnButton variant="ghost" size="sm" key={panel} type="button" aria-controls={`editor-panel-${panel}`} aria-pressed={compactPanel === panel}
               onClick={() => openCompactPanel(panel)} className={compactPanel === panel ? "text-accent bg-accent/10" : "text-fg-muted"}>

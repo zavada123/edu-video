@@ -1,3 +1,4 @@
+import { EduFeatures } from "../../edu/features";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   Button, Input, ScrollArea, DropdownMenu, DropdownMenuTrigger,
@@ -167,7 +168,7 @@ export function MobileProjectHome({ initialTab }: { initialTab?: "templates" | "
           <Input ref={fileInput} className="sr-only" type="file" tabIndex={-1} multiple accept="video/*,image/*" aria-label={t("Media for a new project")} onChange={e => { const files = Array.from(e.target.files ?? []); e.target.value = ""; void importFiles(files); }}/>
           <div className="mobile-project-quick">
             <Button variant="ghost" disabled={opening !== null} onClick={() => void openEditor("record")}><span><MobileHomeIcon name="record"/></span><strong>{t("Record")}</strong><small>{t("Camera or screen")}</small></Button>
-            <Button variant="ghost" disabled={opening !== null} className="is-ai" onClick={() => void openEditor("ai")}><span><MobileHomeIcon name="ai"/></span><strong>{t("AI edit")}</strong><small>{t("Describe it, we cut it")}</small></Button>
+            {EduFeatures.ai && <Button variant="ghost" disabled={opening !== null} className="is-ai" onClick={() => void openEditor("ai")}><span><MobileHomeIcon name="ai"/></span><strong>{t("AI edit")}</strong><small>{t("Describe it, we cut it")}</small></Button>}
             <Button variant="ghost" onClick={() => setTab("templates")}><span><MobileHomeIcon name="templates"/></span><strong>{t("Templates")}</strong><small>{t("Swap in your clips")}</small></Button>
           </div>
           <section className="mobile-project-drafts" aria-label={t("Drafts")}>
@@ -193,7 +194,7 @@ export function MobileProjectHome({ initialTab }: { initialTab?: "templates" | "
         </section>}
       </ScrollArea>
       <nav className="mobile-project-nav" aria-label={t("Main")}>
-        {([["projects", "Projects"], ["templates", "Templates"], ["learn", "Learn"]] as const).map(([value, label]) => <Button variant="ghost" aria-pressed={tab === value} className={tab === value ? "is-active" : ""} key={value} onClick={() => setTab(value)}><span><MobileHomeIcon name={value}/></span><small>{label}</small></Button>)}
+        {([["projects", "Projects"], ["templates", "Templates"], ["learn", "Learn"]] as const).map(([value, label]) => <Button variant="ghost" aria-pressed={tab === value} className={tab === value ? "is-active" : ""} key={value} onClick={() => setTab(value)}><span><MobileHomeIcon name={value}/></span><small>{t(label)}</small></Button>)}
       </nav>
       {settingsOpen && <Suspense fallback={null}><SettingsDialog/></Suspense>}
     </main>

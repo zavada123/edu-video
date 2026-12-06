@@ -1,3 +1,4 @@
+import { EduFeatures } from "../../edu/features";
 import {
   MessageSquare,
   Film,
@@ -36,7 +37,7 @@ const tools = [
   ["effects", "Effects", Pencil],
   ["transitions", "Transitions", PanelsTopLeft],
   ["graphics", "Graphics", Shapes],
-  ["ai", "AI Generate", Sparkles],
+  ...(EduFeatures.ai ? [["ai", "AI Generate", Sparkles] as const] : []),
   ["recipes", "Recipes", BookText],
   ["markers", "Markers", Bookmark],
   ["browser", "Media Browser", FolderSearch],
