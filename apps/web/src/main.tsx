@@ -12,8 +12,11 @@ import { compositionIdFromHash } from "./services/linked-comp-protocol";
 import { segmentWorkerFromHash } from "./services/export-queue/segment-worker-protocol";
 import { initWebI18n } from "./i18n/init";
 import { followLanguageDictionary } from "@openreel/i18n/translate";
+import { prepareLessonRoute } from "./edu/lessons/launch";
 
 performance.mark("openreel:entry");
+// EduProstir: a lesson link opens a new empty project.
+prepareLessonRoute();
 initWebI18n();
 followLanguageDictionary();
 

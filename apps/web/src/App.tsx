@@ -1,3 +1,5 @@
+import { LessonCard } from "./edu/lessons/LessonCard";
+import { lessonFromUrl } from "./edu/lessons/launch";
 import {
   useEffect,
   useCallback,
@@ -74,6 +76,8 @@ const PRESET_DIMENSIONS: Record<string, SocialMediaCategory> = {
   "720x1280": "instagram-stories",
   "1280x720": "youtube-video",
 };
+
+const lesson = typeof window === "undefined" ? undefined : lessonFromUrl(window.location.search);
 
 function App() {
   const activeModal = useUIStore((state) => state.activeModal);
@@ -305,6 +309,7 @@ function App() {
         </Suspense>
       )}
       <ToastContainer />
+      {lesson && <LessonCard lesson={lesson} />}
       <Suspense fallback={null}>
         {(hasOpenedScriptView || activeModal === "scriptView") && (
           <ScriptViewDialog
