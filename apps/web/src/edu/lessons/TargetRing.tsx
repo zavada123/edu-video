@@ -12,15 +12,23 @@ interface Box {
   readonly height: number;
 }
 
-/** The first visible control whose aria-label or title is `label`. */
+function isVisible(element: HTMLElement): boolean {
+  const rect = element.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0;
+}
+
+/**
+ * The first visible control whose aria-label or title is `label`.
+ * When no control has that name, the first visible button or tab whose text is `label`.
+ */
 export function findTarget(label: string, root: ParentNode = document): HTMLElement | undefined {
-  const candidates = Array.from(root.querySelectorAll<HTMLElement>("[aria-label], [title]"));
-  return candidates.find((element) => {
-    const name = element.getAttribute("aria-label") ?? element.getAttribute("title");
-    if (name !== label) return false;
-    const rect = element.getBoundingClientRect();
-    return rect.width > 0 && rect.height > 0;
-  });
+  const named = Array.from(root.querySelectorAll<HTMLElement>("[aria-label], [title]")).find(
+    (element) => (element.getAttribute("aria-label") ?? element.getAttribute("title")) === label && isVisible(element),
+  );
+  if (named) return named;
+  return Array.from(root.querySelectorAll<HTMLElement>("button, [role=tab]")).find(
+    (element) => element.textContent?.trim() === label && isVisible(element),
+  );
 }
 
 function boxOf(element: HTMLElement): Box {

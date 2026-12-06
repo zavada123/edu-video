@@ -14,9 +14,30 @@ export type StepCheck =
   /** Playback is running. */
   | { readonly kind: "playing" }
   /** Exactly one video clip is on the timeline and it is shorter than its source by at least `seconds`. */
-  | { readonly kind: "singleClipTrimmed"; readonly seconds: number };
+  | { readonly kind: "singleClipTrimmed"; readonly seconds: number }
+  /** One picture track holds at least `min` clips (clips placed one after another). */
+  | { readonly kind: "clipsOnOneTrack"; readonly min: number }
+  /** A transition joins two clips on a cut. */
+  | { readonly kind: "transitionOnCut" }
+  /** The project has at least `min` text clips. */
+  | { readonly kind: "textClipCount"; readonly min: number }
+  /** A text clip holds Ukrainian letters, so the student wrote it (the built-in titles are English). */
+  | { readonly kind: "textInUkrainian" }
+  /** At least `min` clips of audio files (music, sounds) are on the timeline. */
+  | { readonly kind: "audioClipCount"; readonly min: number }
+  /** A clip of an audio file plays at `max` volume or lower (1 is the original volume). */
+  | { readonly kind: "audioVolumeAtMost"; readonly max: number }
+  /** A video clip plays faster or slower than normal by at least `delta` (1 is normal speed). */
+  | { readonly kind: "speedChanged"; readonly delta: number }
+  /** A video clip has at least `min` switched-on effects. */
+  | { readonly kind: "clipEffectCount"; readonly min: number }
+  /** A video export finished in this browser tab. */
+  | { readonly kind: "exported" };
 
-/** A control that the task card points at. `label` is the English i18n key of its aria-label or title. */
+/**
+ * A control that the task card points at. `label` is the English i18n key of its aria-label or title,
+ * or of the visible text of a button or tab.
+ */
 export type StepTarget =
   | { readonly kind: "none" }
   | { readonly kind: "label"; readonly label: string };

@@ -3297,10 +3297,9 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
                 onClick={handleExport}
                 type="button"
                 aria-label={
-                  (activeTab === "reduce"
-                    ? "Compress & Export"
-                    : "Export Video"
-                  ).trim() || undefined
+                  activeTab === "reduce"
+                    ? t("Compress & Export")
+                    : t("Export Video")
                 }
                 disabled={exportDisabled}
               >
