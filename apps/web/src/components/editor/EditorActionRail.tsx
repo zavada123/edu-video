@@ -85,13 +85,14 @@ export function EditorActionRail() {
         className="workspace-rail"
       >
         <div className="workspace-rail-scroll" data-testid="workspace-rail-scroll">
-        {railButton(
-          "AI Editor chat",
-          chatVisible,
-          () =>
-            useUIStore.getState().setPanelVisible("agentChat", !chatVisible),
-          <MessageSquare />,
-        )}
+        {EduFeatures.ai &&
+          railButton(
+            "AI Editor chat",
+            chatVisible,
+            () =>
+              useUIStore.getState().setPanelVisible("agentChat", !chatVisible),
+            <MessageSquare />,
+          )}
         {tools.map(([value, label, Icon]) =>
           railButton(
             label,
