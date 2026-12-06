@@ -57,7 +57,7 @@
   "dependencies": {
     "@openreel/i18n": "workspace:*",
     "electron-updater": "^6.3.9",
-    "zod": "^3.23.8"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
