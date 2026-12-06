@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { EduFeatures } from "../src/edu/features";
 import { openEditor } from "./helpers";
 
 /**
@@ -20,6 +21,8 @@ test("Recordings tab stays active and lists takes in a panel", async ({ page }) 
 });
 
 test("Stock offers footage and backgrounds only", async ({ page }) => {
+  // The EduProstir build hides stock libraries (EduFeatures.stock).
+  test.skip(!EduFeatures.stock, "Stock is off in the EduProstir build");
   await openEditor(page);
   await page.getByRole("tab", { name: "Stock" }).click();
   const tabs = page.getByRole("tablist", { name: "Stock sources" }).getByRole("tab");

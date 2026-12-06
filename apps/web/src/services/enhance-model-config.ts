@@ -1,4 +1,4 @@
-import { setEnhanceModelSource, setSileroWasmPaths } from "@openreel/core";
+import { setEnhanceModelSource, setFFmpegCoreBaseUrl, setSileroWasmPaths } from "@openreel/core";
 
 /**
  * Where Enhance Speech finds its on-device model (public/models/deepfilternet3) and the onnxruntime-web WASM it runs on
@@ -13,4 +13,6 @@ if (base) {
     wasmPaths: new URL("ort/", base).toString(),
   });
   setSileroWasmPaths(new URL("ort/", base).toString());
+  // EduProstir: the ffmpeg core comes from the same site (vite-plugins/ffmpeg-core).
+  setFFmpegCoreBaseUrl(new URL("ffmpeg-core/", base).toString());
 }

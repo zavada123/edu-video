@@ -1,3 +1,4 @@
+import { isLessonPage } from "../../../edu/lessons/launch";
 import { useState, useCallback, useEffect, useSyncExternalStore } from "react";
 import { TOUR_STEPS, ONBOARDING_KEY } from "./tour-steps";
 
@@ -55,6 +56,8 @@ function writeTourCompleted(): void {
  */
 export function shouldAutoStartTour(): boolean {
   if (typeof window !== "undefined" && window.openreel?.platform === "desktop") return false;
+  // EduProstir: the lesson card guides the student; the general tour would cover it.
+  if (isLessonPage()) return false;
   return !readTourCompleted();
 }
 

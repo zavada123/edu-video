@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { clickClip, clipsOf, focusEditor, openEditor, readState, settle } from "./helpers";
+import { EduFeatures } from "../src/edu/features";
 import { auditLayout, type AuditFinding } from "./ux-sweep-lib";
 
 /**
@@ -71,7 +72,8 @@ const SCENES: Scene[] = [
   rail("Effects"),
   rail("Transitions"),
   rail("Graphics"),
-  rail("AI Generate"),
+  // The EduProstir build hides AI generation (EduFeatures.ai).
+  ...(EduFeatures.ai ? [rail("AI Generate")] : []),
   rail("Recipes"),
   rail("Media"),
   {

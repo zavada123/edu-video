@@ -1,8 +1,8 @@
 {
-  "name": "openreel",
+  "name": "edu-video",
   "version": "0.1.2",
   "private": true,
-  "description": "Professional video, audio, and photo editing in your browser",
+  "description": "Тренажер відеомонтажу для eduprostir.com на основі OpenReel Video",
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @openreel/web dev",
@@ -20,10 +20,7 @@
     "check:i18n": "node scripts/check-i18n-keys.mjs",
     "check:i18n:ui": "node scripts/check-i18n-keys.mjs --ui",
     "test:desktop-e2e": "pnpm --filter @openreel/desktop test:desktop-e2e",
-    "clean": "pnpm -r clean",
-    "claude:help": "cat scripts/claude-review.md",
-    "issues": "gh issue list --label needs-claude-review",
-    "prs": "gh pr list --label needs-claude-review"
+    "clean": "pnpm -r clean"
   },
   "keywords": [
     "video-editor",
@@ -39,16 +36,13 @@
     "color-grading",
     "export"
   ],
-  "author": "Augustus Otu and Contributors",
+  "author": "EduProstir; based on OpenReel Video by Augustus Otu and Contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Augani/openreel-video.git"
+    "url": "https://github.com/zavada123/edu-video.git"
   },
-  "bugs": {
-    "url": "https://github.com/Augani/openreel-video/issues"
-  },
-  "homepage": "https://open-reel.niiyeboah1996.workers.dev/",
+  "homepage": "https://eduprostir.com",
   "engines": {
     "node": ">=18.0.0",
     "pnpm": ">=8.0.0"

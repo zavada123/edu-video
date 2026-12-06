@@ -1,317 +1,125 @@
-# OpenReel Video
+<h1 align="center">edu-video</h1>
 
-**[English](README.md) | [简体中文](README.zh-CN.md)**
+<p align="center">
+  <b>A video-editing trainer for computer science lessons: clips, the timeline, cuts, transitions, titles, music and self-checking tasks.</b><br>
+  Built on <a href="https://github.com/Augani/openreel-video">OpenReel Video</a> (MIT). Made for the Ukrainian school curriculum.
+</p>
 
-> **The open source CapCut alternative. Professional video editing in your browser. No uploads. No installs. 100% open source.**
+<p align="center">
+  <a href="#lessons">Lessons</a> ·
+  <a href="#lesson-format">Lesson format</a> ·
+  <a href="#embedding">Embedding</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#license">License</a>
+</p>
 
-OpenReel Video is a fully-featured browser-based video editor that runs entirely client-side. Built with React, TypeScript, WebCodecs, and WebGPU for professional-grade video editing without the need for expensive software or cloud processing.
+<p align="center">
+  <img src="docs/screenshot.png" alt="edu-video: a clip on the timeline, the blade tool framed in yellow, the task card at the bottom right" width="800">
+</p>
 
-**[Open the editor](https://openreel-3pq.pages.dev/)** | **[Desktop downloads](https://github.com/Augani/openreel-video/releases/latest)** | **[Android APK](https://github.com/Augani/openreel-video/releases/tag/android-v1.0.19)** | **[Documentation](CONTRIBUTING.md)** | **[Discussions](https://github.com/Augani/openreel-video/discussions)** | **[Twitter](https://x.com/python_xi)**
+## Why
 
-While we sort out the OpenReel domain, please use the [Cloudflare editor](https://openreel-3pq.pages.dev/), the [OpenReel website on Cloudflare](https://open-reel.niiyeboah1996.workers.dev/), and [GitHub Releases for macOS, Windows, and Linux downloads](https://github.com/Augani/openreel-video/releases/latest).
+Students should learn what every video editor has: importing media, the timeline, trimming and splitting clips, transitions, titles, music and volume, speed, export to MP4. A real editor shows hundreds of tools at once and cannot tell a teacher whether the task is done. `edu-video` is a full browser video editor where each lesson gives one task at a time, points at the needed control and checks the result itself.
 
-Choose the editor language in **Project settings → Editor → Language**. Czech, English, French, Simplified Chinese, Turkish and Vietnamese cover the full interface message catalog across Video, Image, Studio and the desktop editor. To help translate or review editing terms, see the [translation guide](CONTRIBUTING.md#-translation).
-
-![OpenReel Editor](https://img.shields.io/badge/Lines%20of%20Code-130k+-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Status](https://img.shields.io/badge/Status-Beta-orange) ![Open Source](https://img.shields.io/badge/Open%20Source-100%25-brightgreen) [![Sponsor Augani](https://img.shields.io/github/sponsors/Augani?logo=githubsponsors&label=Sponsor&color=EA4AAA)](https://github.com/sponsors/Augani)
-
----
-
-## Why OpenReel?
-
-- **100% Client-Side** - Your videos never leave your device. No uploads, no cloud processing, complete privacy.
-- **No Installation** - Works in Chrome/Edge. Just open and start editing.
-- **Professional Features** - Multi-track timeline, keyframe animations, color grading, audio effects, and more.
-- **GPU Accelerated** - WebGPU and WebCodecs for smooth 4K editing and fast exports.
-- **Free Forever** - MIT licensed, no subscriptions, no watermarks.
-
----
+The student-facing interface is in Ukrainian. It was built for [EduProstir](https://eduprostir.com).
 
 ## Features
 
-### Video Editing
-- **Multi-track timeline** - Unlimited video, audio, image, text, and graphics tracks
-- **Real-time preview** - Smooth playback with GPU acceleration
-- **Precision editing** - Frame-accurate scrubbing, cut, trim, split, ripple delete
-- **Transitions** - Crossfade, dip to black/white, wipe, slide effects
-- **Video effects** - Brightness, contrast, saturation, blur, sharpen, glow, vignette, chroma key
-- **Blend modes** - Multiply, screen, overlay, add, subtract, and more
-- **Speed control** - 0.25x to 4x with audio pitch preservation
-- **Crop & transform** - Position, scale, rotation with 3D perspective
+- **A full editor**: multi-track timeline, blade, ripple and rolling edits, transitions, text and titles, audio tracks and volume, speed, filters and colour, keyframes, export to MP4 and WebM. Everything runs in the browser (WebCodecs, WebGPU); media files never leave the device.
+- **Phone layout**: on a narrow screen the editor switches to a phone layout with tool tabs at the bottom (Монтаж, Аудіо, Текст, Ефекти).
+- **Task card**: the lesson title, the step number, the task, a hint on request and a yellow ring around the control the step needs. The card moves to the top on a phone.
+- **Self-checking steps**: a check reads the project state (files, clips, durations, playback), not the clicks, so every correct way to do the task passes. A step that is already true is passed at once.
+- **Events for the site**: lesson start, every finished step and the finished lesson go to the page through `postMessage` and a `BroadcastChannel`.
+- **No outside services**: AI features, live collaboration and stock media are off ([`apps/web/src/edu/features.ts`](apps/web/src/edu/features.ts)). The ffmpeg.wasm core for unusual video formats is served by the trainer itself, not from a CDN.
+- **Ukrainian interface** by default ([`packages/i18n/src/uk.json`](packages/i18n/src/uk.json)). The main desktop and phone screens are translated; the rest falls back to English for now.
 
-### Graphics & Text
-- **Professional text editor** - Rich styling, shadows, outlines, gradients
-- **20+ text animations** - Typewriter, fade, slide, bounce, pop, elastic, glitch
-- **Karaoke-style subtitles** - Word-by-word highlighting synced to audio
-- **Shape tools** - Rectangle, circle, arrow, polygon, star with fill/stroke
-- **SVG support** - Import SVGs with color tinting and animations
-- **Stickers & emoji** - Built-in library
-- **Background generator** - Solid colors, gradients, mesh gradients, patterns
-- **Keyframe animations** - Animate any property over time with 20+ easing curves
+<p align="center">
+  <img src="docs/screenshot-phone.png" alt="edu-video on a phone: the project list with the New project button" width="260">
+</p>
 
-### Audio
-- **Multi-track mixing** - Unlimited audio tracks with real-time mixing
-- **Waveform visualization** - Visual audio editing
-- **Audio effects** - EQ, compressor, reverb, delay, chorus, flanger, distortion
-- **Volume & panning** - Per-clip controls with fade in/out
-- **Beat detection** - Auto-generate markers synced to music
-- **Audio ducking** - Auto-reduce music when dialog plays
-- **Noise reduction** - 3-pass noise removal (tonal, broadband, rumble)
+## Lessons
 
-### Color Grading
-- **Color wheels** - Lift, gamma, gain controls
-- **HSL adjustments** - Hue, saturation, lightness fine-tuning
-- **Curves editor** - RGB and individual channel curves
-- **LUT support** - Import and apply 3D LUTs
-- **Built-in presets** - One-click color grading
+| Id | Lesson | Steps |
+|---|---|---|
+| `lesson1` | Знайомство з редактором | Import a video, put the clip on the timeline, play it |
+| `lesson2` | Розрізаємо і прибираємо зайве | Put a clip on the timeline, split it with the blade, delete one part so that one shorter clip stays |
 
-### Export
-- **MP4 (H.264/H.265)** - Universal compatibility
-- **WebM (VP8/VP9/AV1)** - Web-optimized format
-- **ProRes** - Professional intermediate format (Proxy, LT, Standard, HQ, 4444)
-- **Quality presets** - 4K @ 60fps, 1080p, 720p, 480p
-- **Custom settings** - Bitrate, frame rate, codec options, color depth
-- **Hardware encoding** - WebCodecs for fast exports
-- **AI upscaling** - Enhance resolution with WebGPU shaders
-- **Audio export** - MP3, WAV, AAC, FLAC, OGG
-- **Image sequences** - JPG, PNG, WebP frame export
-- **Progress tracking** - Real-time progress with cancel support
+Open a lesson with `?lesson=<id>`, for example `index.html?lesson=lesson2`. The trainer creates a new 1920 × 1080 project and does not show the general editor tour.
 
-### Professional Tools
-- **Unlimited undo/redo** - Full history with recovery
-- **Auto-save** - Never lose work (IndexedDB storage)
-- **Keyboard shortcuts** - Professional workflow
-- **Snap to grid** - Magnetic alignment
-- **Track management** - Show/hide, lock/unlock, reorder
-- **Subtitle support** - SRT import with customizable styling
-- **Screen recording** - Record screen, camera, or both
-- **Project sharing** - Export/import project files
+Planned: transitions, titles, music and volume, speed and filters, export to MP4; tools a lesson does not open will be grey.
 
-### Performance
-- **WebGPU rendering** - GPU-accelerated compositing
-- **WebCodecs API** - Hardware video decoding/encoding
-- **Frame caching** - LRU cache for smooth playback
-- **Web Workers** - Background processing
-- **4K support** - Edit and export in 4K resolution
+## Lesson format
 
----
+A lesson is an object in [`apps/web/src/edu/lessons/catalog.ts`](apps/web/src/edu/lessons/catalog.ts), typed by [`types.ts`](apps/web/src/edu/lessons/types.ts):
 
-## Quick Start
+```ts
+{
+  id: "lesson2",
+  title: "Розрізаємо і прибираємо зайве",
+  steps: [
+    {
+      id: "split",
+      text: "Постав курсор посередині кліпу і розріж його інструментом **Ніж**.",  // **…** is a button name
+      hint: "Вибери **Ніж** (клавіша B) і клацни по кліпу. Або виділи кліп і натисни S.",
+      target: { kind: "label", label: "Blade tool (B)" },  // English i18n key of the control's aria-label or title
+      check: { kind: "videoClipCount", min: 2, max: 99 },
+    },
+  ],
+}
+```
 
-### Try Online
-Open the **[browser editor](https://openreel-3pq.pages.dev/)** to start editing immediately.
+### Checks
 
-To edit by chatting with OpenAI, Anthropic, or any OpenAI-compatible endpoint, follow the
-**[AI Editor setup guide](docs/AGENT-GUIDE.md#bring-your-own-key-web--desktop-chat)**.
+| `kind` | Passes when |
+|---|---|
+| `mediaCount` | The media library has at least `min` files |
+| `videoClipCount` | The number of picture clips (video or image media, not on audio tracks) is within `min`..`max` |
+| `playing` | Playback is running |
+| `singleClipTrimmed` | Exactly one picture clip is on the timeline and it is shorter than its source by at least `seconds` |
 
-### Run Locally
+The checks are in [`checks.ts`](apps/web/src/edu/lessons/checks.ts). A new check is a new member of the `StepCheck` union and a new branch in `passes()`; the compiler shows every place to update.
+
+## Embedding
+
+Build the trainer and put `apps/web/dist/` on your server (for example under `/video/`). Show it in an iframe or open it in a new tab:
+
+```html
+<iframe src="/video/?lesson=lesson1" allow="fullscreen; cross-origin-isolated" style="width:100%;height:720px;border:0"></iframe>
+```
+
+The server must send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`, and must allow one 32 MB file (`ffmpeg-core/ffmpeg-core.wasm`, fetched only when a file needs it).
+
+The trainer posts messages to the parent page (iframe), to the page that opened it (new tab) and to `BroadcastChannel("edu-video")`:
+
+```js
+window.addEventListener('message', (event) => {
+  if (event.data?.source !== 'edu-video') return
+  // { source, type: 'lesson-start', lesson }
+  // { source, type: 'step-done', lesson, step, index }
+  // { source, type: 'lesson-done', lesson }
+})
+```
+
+The checks run in the browser.
+
+## Development
+
+Node.js 22 and pnpm 11.
 
 ```bash
-# Clone the repository
-git clone https://github.com/Augani/openreel-video.git
-cd openreel-video
-
-# Install dependencies (requires Node.js 18+)
-pnpm install
-
-# Start development server
-pnpm dev
-
-# Open http://localhost:5173
-```
-
-### Build for Production
-
-```bash
-pnpm build
-pnpm preview
-```
-
----
-
-## Browser Requirements
-
-| Browser | Version | Status |
-|---------|---------|--------|
-| Chrome | 94+ | Full support |
-| Edge | 94+ | Full support |
-| Firefox | 130+ | Full support |
-| Safari | 16.4+ | Full support |
-
-All major browsers now support WebCodecs for hardware-accelerated video encoding/decoding.
-
-**Recommended:**
-- 8GB+ RAM (16GB+ recommended for 4K; see [docs/known-limitations.md](docs/known-limitations.md))
-- Dedicated GPU for 4K editing
-- Modern multi-core CPU
-
----
-
-## Architecture
-
-### Monorepo Structure
-
-```
-openreel/
-├── apps/web/              # React frontend (~66k lines)
-│   └── src/
-│       ├── components/    # UI components
-│       │   └── editor/    # Editor panels (Timeline, Preview, Inspector)
-│       ├── stores/        # Zustand state management
-│       ├── services/      # Auto-save, shortcuts, screen recording
-│       └── bridges/       # Engine coordination
-│
-└── packages/core/         # Core engines (~59k lines)
-    └── src/
-        ├── video/         # Video processing, WebGPU rendering
-        ├── audio/         # Web Audio API, effects, beat detection
-        ├── graphics/      # Canvas/THREE.js, shapes, SVG
-        ├── text/          # Text rendering, animations
-        ├── export/        # MP4/WebM encoding
-        └── storage/       # IndexedDB, serialization
-```
-
-### Key Technologies
-
-- **React 18** + **TypeScript** - Type-safe UI
-- **Zustand** - Lightweight state management
-- **MediaBunny** - Video/audio processing
-- **WebCodecs** - Hardware encoding/decoding
-- **WebGPU** - GPU-accelerated rendering
-- **Web Audio API** - Professional audio processing
-- **THREE.js** - 3D transforms and effects
-- **IndexedDB** - Local project storage
-
-### Design Principles
-
-- **Action-based editing** - Every edit is an undoable action
-- **Immutable state** - Predictable updates with Zustand
-- **Engine separation** - Video, audio, graphics engines are independent
-- **Progressive enhancement** - Graceful fallbacks (WebGPU → Canvas2D)
-
----
-
-## AI-Managed Development
-
-OpenReel is an experiment in AI-assisted open source development. Claude AI helps manage:
-
-- **Issue triage** - Reviews and responds to issues
-- **Code implementation** - Writes features and fixes bugs
-- **Code review** - Maintains quality standards
-- **Documentation** - Keeps docs up to date
-
-Human oversight from Augustus ensures strategic direction and final approval on major changes. All code is public, tested, and follows best practices.
-
-**What this means for contributors:**
-- Issues get reviewed quickly (usually within 24 hours)
-- Bug fixes ship fast
-- Clear, detailed responses to questions
-- High code quality standards
-
----
-
-## Contributing
-
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-**Ways to contribute:**
-- Report bugs with reproduction steps
-- Suggest features in Discussions
-- Submit PRs for bugs or features
-- Improve documentation
-- Write tests
-- Share effect presets
-
-**Development workflow:**
-```bash
-# Fork and clone
-git clone https://github.com/Augani/openreel-video.git
-
-# Create feature branch
-git checkout -b feat/your-feature
-
-# Make changes, then test
+pnpm install --frozen-lockfile
+pnpm dev                                      # http://localhost:5173/?lesson=lesson1
+pnpm build                                    # static site in apps/web/dist
 pnpm typecheck
-pnpm test
-pnpm lint
-
-# Commit with conventional commits
-git commit -m "feat: add your feature"
-
-# Push and open PR
-git push origin feat/your-feature
+pnpm --filter @openreel/i18n test:run         # translations
+cd apps/web && npx vitest run src/edu         # trainer logic
+pnpm test                                     # every test of the editor (slow)
 ```
 
----
+The trainer code is in [`apps/web/src/edu/`](apps/web/src/edu). Changes to the OpenReel files are small and listed in [NOTICE.md](NOTICE.md): the Ukrainian locale and default language in `packages/i18n`, the feature switches in the toolbar, menus, media panel and phone header, the self-hosted ffmpeg core, the lesson card in `App.tsx` and the tour switch in `useTour.ts`. `apps/desktop`, `apps/studio`, `apps/image` and `apps/cloud` come from OpenReel and are not used by the trainer.
 
-## Roadmap
-
-### Completed
-- Multi-track timeline with drag-and-drop
-- Real-time video preview with GPU acceleration
-- Full editing suite (cut, trim, split, transitions)
-- Text editor with 20+ animations
-- Graphics (shapes, SVG, stickers, backgrounds)
-- Audio mixing with effects and beat detection
-- Color grading with LUT support
-- Keyframe animation system
-- Export to MP4/WebM (4K supported)
-- Screen recording
-- AI upscaling
-- Undo/redo with auto-save
-
-### In Progress
-- Nested sequences (timeline in timeline)
-- Motion tracking
-- More export formats (ProRes, GIF)
-- Plugin system
-
-### Planned
-- Adjustment layers
-- Advanced masking
-- Audio spectral editing
-- Collaborative editing
-- Mobile optimization
-
----
+Every push to `main` and every pull request runs the type check, translations check, lint and tests.
 
 ## License
 
-MIT License - Use freely for personal and commercial projects.
-
-See [LICENSE](LICENSE) for details.
-
----
-
-## Acknowledgments
-
-**Built with:**
-- [MediaBunny](https://mediabunny.dev) - Media processing
-- [React](https://react.dev) - UI framework
-- [Zustand](https://zustand-demo.pmnd.rs/) - State management
-- [THREE.js](https://threejs.org) - 3D rendering
-- [TailwindCSS](https://tailwindcss.com) - Styling
-
-**Inspired by:**
-- DaVinci Resolve - Professional tools done right
-- CapCut - Accessible editing for everyone
-- Figma - Browser-based professional software
-
----
-
-## Support
-
-- **GitHub Issues** - Bug reports and feature requests
-- **GitHub Discussions** - Questions and community chat
-- **Twitter/X** - [@python_xi](https://x.com/python_xi)
-
----
-
-## $OPENREEL Token
-
-CA: `B7wDnfrdtvdG7SCkRjSMJ6LkVwGWvdWrQ75iV8G9pump`
-
----
-
-**Built with care by [@python_xi](https://x.com/python_xi) and AI working together.**
-
-*Making professional video editing accessible to everyone. Forever free. Forever open source.*
+[MIT](LICENSE). Based on [OpenReel Video](https://github.com/Augani/openreel-video) by Augustus Otu and Contributors, MIT licence; the original README is [README.upstream.md](README.upstream.md). Third-party parts with their own licences (ffmpeg.wasm, Mediabunny, onnxruntime-web) are listed in [NOTICE.md](NOTICE.md). This project is not affiliated with OpenReel, CapCut or any other maker of video editors.

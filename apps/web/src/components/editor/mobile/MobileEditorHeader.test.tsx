@@ -4,6 +4,7 @@ import { MobileEditorHeader } from "./MobileEditorHeader";
 
 const mocks = vi.hoisted(() => ({save: vi.fn(), navigate: vi.fn(), error: vi.fn()}));
 vi.mock("../../../stores/project-store", () => ({useProjectStore: Object.assign((select: (state: unknown) => unknown) => select({project: {name: "Golden Hour", settings: {width: 1920, height: 1080, frameRate: 30}}}), {getState: () => ({forceSave: mocks.save})})}));
+vi.mock("../../../edu/features", () => ({EduFeatures: {ai: true, collaboration: false, stock: false}}));
 vi.mock("../../../hooks/use-router", () => ({useRouter: () => ({navigate: mocks.navigate})}));
 vi.mock("../../../stores/notification-store", () => ({toast: {error: mocks.error}}));
 vi.mock("../WorkspaceSaveStatus", () => ({WorkspaceSaveStatus: () => <span>Saved</span>}));

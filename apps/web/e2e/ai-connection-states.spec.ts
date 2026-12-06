@@ -1,10 +1,14 @@
 import { expect, test } from "@playwright/test";
+import { EduFeatures } from "../src/edu/features";
 
 /**
  * AI surfaces must tell the truth about their connection: with nothing connected the assistant
  * and the Generate panel say so, grey the status dot and disable what cannot work. A stale
  * "configured" list (key never stored in this browser) must not make Generate look ready.
  */
+// The EduProstir build hides every AI entry point (EduFeatures.ai), so these checks have no UI to test.
+test.skip(!EduFeatures.ai, "AI is off in the EduProstir build");
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     try {

@@ -1,5 +1,6 @@
 import { expect, test, type BrowserContext, type Page, type WebSocketRoute } from "@playwright/test";
 import { RoomCore, type ClientMessage, type Outgoing } from "../../../packages/collab/src/index";
+import { EduFeatures } from "../src/edu/features";
 import { chooseFileMenu, clickClip, clipsOf, openEditor, press, readState, seek, settle } from "./helpers";
 
 /**
@@ -116,6 +117,8 @@ async function split(page: Page, at: number): Promise<void> {
 const mainClips = async (page: Page) => clipsOf(await readState(page), "Main").map((c) => [Math.round(c.start * 100) / 100, Math.round(c.duration * 100) / 100]);
 
 test.describe("real-time collaboration", () => {
+  // The EduProstir build hides live collaboration (EduFeatures.collaboration).
+  test.skip(!EduFeatures.collaboration, "Collaboration is off in the EduProstir build");
   test("invite, live edits both ways, presence, separate undo, view-only guests, offline merge", async ({ browser }) => {
     test.setTimeout(240_000);
     const cloud = new FakeCloud();

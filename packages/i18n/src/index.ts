@@ -1,10 +1,13 @@
-export const LOCALES = ["en", "zh-CN", "cs", "fr", "tr", "vi"] as const;
+export const LOCALES = ["uk", "en", "zh-CN", "cs", "fr", "tr", "vi"] as const;
 export type Locale = typeof LOCALES[number];
 export type LanguagePreference = "system" | Locale;
 
 export const LANGUAGE_NAMES: Record<Locale, string> = {
-  en: "English", "zh-CN": "简体中文", cs: "Čeština", fr: "Français", tr: "Türkçe", vi: "Tiếng Việt",
+  uk: "Українська", en: "English", "zh-CN": "简体中文", cs: "Čeština", fr: "Français", tr: "Türkçe", vi: "Tiếng Việt",
 };
+
+/** EduProstir: students see Ukrainian unless they pick another language. */
+export const DEFAULT_LOCALE: Locale = "uk";
 
 export const LANGUAGE_STORAGE_KEY = "openreel.language";
 
@@ -46,10 +49,10 @@ export function resolveLocale(
     const match = LOCALES.find(locale => locale === base);
     if (match) return match;
   }
-  return "en";
+  return DEFAULT_LOCALE;
 }
 
-let snapshot: LanguageSnapshot = { preference: "system", locale: "en" };
+let snapshot: LanguageSnapshot = { preference: DEFAULT_LOCALE, locale: DEFAULT_LOCALE };
 let systemLanguages: readonly string[] = detectSystemLanguages();
 let storage: LanguageStorage | null = safeLocalStorage();
 const listeners = new Set<() => void>();
@@ -114,7 +117,7 @@ export function initLanguage(options: InitLanguageOptions = {}): void {
     // Ignore unreadable storage.
   }
 
-  const preference: LanguagePreference = saved ?? "system";
+  const preference: LanguagePreference = saved ?? DEFAULT_LOCALE;
   const locale: Locale = saved !== null
     ? resolveLocale(saved, systemLanguages)
     : options.forcedLocale ?? resolveLocale(preference, systemLanguages);

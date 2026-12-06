@@ -1,6 +1,14 @@
 import type { ExportProgress } from "../export/types";
 
-const FFMPEG_CORE_BASE_URL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm";
+/**
+ * EduProstir: the ffmpeg core is served with the app (vite-plugins/ffmpeg-core), never from a CDN.
+ * The web app sets the page-relative URL at startup with setFFmpegCoreBaseUrl().
+ */
+let ffmpegCoreBaseUrl = "/ffmpeg-core";
+
+export function setFFmpegCoreBaseUrl(url: string): void {
+  ffmpegCoreBaseUrl = url.replace(/\/+$/, "");
+}
 const FFMPEG_DOWNLOAD_ATTEMPTS = 3;
 
 /**
@@ -12,7 +20,7 @@ async function fetchCoreFile(filename: string, signal: AbortSignal): Promise<Arr
   let lastError: unknown;
   for (let attempt = 1; attempt <= FFMPEG_DOWNLOAD_ATTEMPTS; attempt++) {
     try {
-      const response = await fetch(`${FFMPEG_CORE_BASE_URL}/${filename}`, { signal, ...(attempt > 1 ? { cache: "reload" as const } : {}) });
+      const response = await fetch(`${ffmpegCoreBaseUrl}/${filename}`, { signal, ...(attempt > 1 ? { cache: "reload" as const } : {}) });
       if (!response.ok) throw new Error(`FFmpeg download failed (${response.status}): ${filename}`);
       const bytes = await response.arrayBuffer();
       const expected = Number(response.headers?.get("content-length"));

@@ -15,6 +15,8 @@ vi.mock("../../services/background-generator", async original => ({
   ...await original<typeof import("../../services/background-generator")>(),
   generateBackgroundBlob: vi.fn(),
 }));
+// These tests cover the upstream stock panel, which the EduProstir build hides.
+vi.mock("../../edu/features", () => ({ EduFeatures: { ai: false, collaboration: false, stock: true } }));
 vi.mock("../../services/media-storage", async original => ({ ...await original<typeof import("../../services/media-storage")>(), saveFileHandle: vi.fn(async () => {}) }));
 vi.mock("../../services/stock-footage", async original => ({ ...await original<typeof import("../../services/stock-footage")>(), searchStockFootage: vi.fn(async () => ({ items: [] })) }));
 const originals = {

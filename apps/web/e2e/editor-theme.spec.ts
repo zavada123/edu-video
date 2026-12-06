@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { EduFeatures } from "../src/edu/features";
 
 async function chooseTheme(page: Page, mode: "Light" | "Dark" | "System") {
   await page.getByRole("button", { name: "Project settings", exact: true }).click();
@@ -47,7 +48,8 @@ test("editor controls follow manual and system themes", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Horizontal/ }).click();
   const toolbarControls = [
-    ".workspace-mode button[aria-pressed=true]",
+    // The Manual / AI assist switch exists only when AI is on (EduFeatures.ai).
+    ...(EduFeatures.ai ? [".workspace-mode button[aria-pressed=true]"] : []),
     ".workspace-media-toolbar .workspace-search",
     ".workspace-media-toolbar > button",
     ".workspace-media-browser .workspace-chips button",
@@ -58,9 +60,11 @@ test("editor controls follow manual and system themes", async ({ page }) => {
   ];
   await chooseTheme(page, "Light");
   await checkControls(page, "light", toolbarControls);
-  await page.getByRole("button", { name: "AI assist", exact: true }).click();
-  await checkControls(page, "light", [".workspace-ai-connect", ".workspace-ai-providers button"]);
-  await page.keyboard.press("Escape");
+  if (EduFeatures.ai) {
+    await page.getByRole("button", { name: "AI assist", exact: true }).click();
+    await checkControls(page, "light", [".workspace-ai-connect", ".workspace-ai-providers button"]);
+    await page.keyboard.press("Escape");
+  }
   await chooseTheme(page, "Dark");
   await checkControls(page, "dark", toolbarControls);
   await page.emulateMedia({ colorScheme: "dark" });

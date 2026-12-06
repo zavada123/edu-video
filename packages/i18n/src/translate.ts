@@ -4,6 +4,7 @@ import { zhCNCore } from "./zh-CN-core";
 type Dictionary = Record<string, string>;
 const PLACEHOLDER = /\{(\w+)\}/g;
 const loaders: Record<Exclude<Locale, "en">, () => Promise<Dictionary>> = {
+  uk: async () => (await import("./uk.json")).default,
   "zh-CN": async () => (await import("./zh-CN")).zhCN,
   cs: async () => (await import("./cs.json")).default,
   fr: async () => (await import("./fr.json")).default,
