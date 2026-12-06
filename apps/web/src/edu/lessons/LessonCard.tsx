@@ -3,6 +3,7 @@ import { useT } from "@openreel/i18n/react";
 import { useProjectStore } from "../../stores/project-store";
 import { useTimelineStore } from "../../stores/timeline-store";
 import { emitEduEvent } from "./bridge";
+import { useEduExportStore } from "./export-signal";
 import { advance, currentStep, isDone, startProgress, type LessonProgress } from "./progress";
 import { TargetRing } from "./TargetRing";
 import type { Lesson } from "./types";
@@ -22,6 +23,7 @@ export function LessonCard({ lesson }: { readonly lesson: Lesson }) {
   const project = useProjectStore((state) => state.project);
   const hasOpenProject = useProjectStore((state) => state.hasOpenProject);
   const playing = useTimelineStore((state) => state.playbackState === "playing");
+  const exported = useEduExportStore((state) => state.exported);
   const [progress, setProgress] = useState<LessonProgress>(() => startProgress(lesson));
   const [hintOpen, setHintOpen] = useState(false);
   const started = useRef(false);
@@ -34,7 +36,7 @@ export function LessonCard({ lesson }: { readonly lesson: Lesson }) {
 
   useEffect(() => {
     if (!hasOpenProject) return;
-    const result = advance(progress, { project, playing });
+    const result = advance(progress, { project, playing, exported });
     if (result.completed.length === 0) return;
     for (const step of result.completed) {
       emitEduEvent({ type: "step-done", lesson: lesson.id, step: step.id, index: lesson.steps.indexOf(step) });
@@ -42,7 +44,7 @@ export function LessonCard({ lesson }: { readonly lesson: Lesson }) {
     if (isDone(result.progress)) emitEduEvent({ type: "lesson-done", lesson: lesson.id });
     setHintOpen(false);
     setProgress(result.progress);
-  }, [project, playing, hasOpenProject, lesson, progress]);
+  }, [project, playing, exported, hasOpenProject, lesson, progress]);
 
   const step = currentStep(progress);
   const total = lesson.steps.length;

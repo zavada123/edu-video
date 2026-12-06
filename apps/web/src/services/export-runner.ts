@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { prepareObjectRemovalForExport } from "./export-object-removal";
 import { ensureProjectFonts } from "./project-fonts";
 import { toast } from "../stores/notification-store";
+import { markVideoExported } from "../edu/lessons/export-signal";
 import { reportExportLoudness } from "./export-loudness-report";
 import { createExportFrameSource, getUseExportPreviews } from "./export-queue/export-queue-activity";
 import {
@@ -586,6 +587,7 @@ export function useExportRunner(options: ExportRunnerOptions): UseExportRunner {
           reportExportLoudness(finalResult.stats?.loudness);
           activeWritable.current = null;
           setState((prev) => ({ ...prev, isExporting: false, progress: 100, complete: true, phase: "Saved!" }));
+          markVideoExported();
           onExported?.(videoSettings);
         } else {
           if (finalResult?.error?.code === "CANCELLED") throw new DOMException("Export cancelled", "AbortError");

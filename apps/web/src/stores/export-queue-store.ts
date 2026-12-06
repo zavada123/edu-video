@@ -29,6 +29,7 @@ import {
 import { useProjectStore } from "./project-store";
 import { useUIStore } from "./ui-store";
 import { toast } from "./notification-store";
+import { markVideoExported } from "../edu/lessons/export-signal";
 import { extForFormat } from "../services/export-runner";
 import { renderCacheService } from "../services/render-cache-service";
 import { ExportJobCancelled, cancelRunningExportJob, runExportJob } from "../services/export-queue/export-queue-runner";
@@ -238,6 +239,7 @@ export const useExportQueueStore = create<ExportQueueStore>((set, get) => {
       );
       snapshots.delete(job.id);
       void pruneStorage(() => liveSnapshotIds(get().queue));
+      markVideoExported();
       toast.success(translateNow("Export finished"), translateNow("{outputName} is ready in the export queue.", { outputName: String(job.outputName) }));
     } catch (error) {
       if (!ownsJob()) {
