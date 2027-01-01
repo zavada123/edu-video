@@ -109,8 +109,10 @@ async function renderApplication(): Promise<void> {
   // which showed up as ~250 ms of dead time between chunk arrival and the welcome
   // screen on a cold launch.
   // EduProstir: the trainer page with no lesson and no editor route shows the lesson list.
+  // The E2E build keeps the editor at the web root: the upstream tests open "/" and expect the editor.
+  const isE2E = import.meta.env.VITE_OPENREEL_E2E === "1";
   let application: React.ReactNode =
-    !isDesktop && showsLessonList(window.location.search, window.location.hash) ? <LessonList /> : <App />;
+    !isDesktop && !isE2E && showsLessonList(window.location.search, window.location.hash) ? <LessonList /> : <App />;
   if (isDesktop) {
     const loadDesktopApp = () => import("./desktop/DesktopApp");
     // A failed chunk fetch must not leave a blank window: retry once, then fall back to the
