@@ -12,4 +12,9 @@ export const EduFeatures = {
   collaboration: false,
   /** Stock clips, music and sounds from outside libraries. */
   stock: false,
+  /**
+   * The upstream service worker (public/sw.js) that caches the app for offline use. It registers at the web root,
+   * so on the site it would take over pages that are not the trainer. The site gives the trainer from the network.
+   */
+  offlineCache: false,
 } as const;

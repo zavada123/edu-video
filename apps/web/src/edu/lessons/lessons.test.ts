@@ -3,8 +3,8 @@ import type { Clip, MediaItem, Project, Track } from "@openreel/core";
 import { createEmptyProject } from "../../stores/project/project-helpers";
 import { passes } from "./checks";
 import { advance, currentStep, isDone, startProgress } from "./progress";
-import { findLesson, lessons } from "./catalog";
-import { lessonFromUrl } from "./launch";
+import { findLesson, lessons, nextLesson } from "./catalog";
+import { lessonFromUrl, lessonHref, showsLessonList } from "./launch";
 
 const SOURCE_SECONDS = 8;
 
@@ -154,5 +154,29 @@ describe("lesson address", () => {
     expect(lessonFromUrl("?lesson=lesson2")?.id).toBe("lesson2");
     expect(lessonFromUrl("?lesson=nope")).toBeUndefined();
     expect(lessonFromUrl("")).toBeUndefined();
+  });
+});
+
+describe("lesson list", () => {
+  it("shows the list only on the bare trainer page", () => {
+    expect(showsLessonList("", "")).toBe(true);
+    expect(showsLessonList("", "#/")).toBe(true);
+    expect(showsLessonList("?lesson=lesson1", "")).toBe(false);
+    expect(showsLessonList("?lesson=free", "")).toBe(false);
+    expect(showsLessonList("", "#/editor/abc")).toBe(false);
+  });
+
+  it("links each lesson relative to the page and goes on to the next lesson", () => {
+    expect(lessonHref("lesson3")).toBe("./?lesson=lesson3");
+    expect(nextLesson("lesson1")?.id).toBe("lesson2");
+    expect(nextLesson("lesson8")).toBeUndefined();
+    expect(nextLesson("nope")).toBeUndefined();
+  });
+
+  it("gives every lesson an id the site account accepts and a summary", () => {
+    for (const lesson of lessons) {
+      expect(lesson.id).toMatch(/^[a-z0-9][a-z0-9_-]{0,79}$/);
+      expect(lesson.summary.length).toBeGreaterThan(0);
+    }
   });
 });

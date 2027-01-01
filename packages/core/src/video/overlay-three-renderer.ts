@@ -29,8 +29,16 @@ const FONT_CACHE = new Map<string, Font>();
 const FONT_LOADING = new Map<string, Promise<Font>>();
 const FONT_READY_CALLBACKS = new Map<string, Set<() => void>>();
 
-const DEFAULT_3D_FONT_URL = "/fonts/helvetiker_regular.typeface.json";
-const DEFAULT_3D_BOLD_FONT_URL = "/fonts/helvetiker_bold.typeface.json";
+/**
+ * EduProstir: the 3D fonts are public files of the web app, resolved against the page, so they follow the base path
+ * of the app (`/video/` on the site). Without a document (a worker, a test) they stay at the web root.
+ */
+function publicFontUrl(name: string): string {
+  const path = `fonts/${name}`;
+  return typeof document !== "undefined" ? new URL(path, document.baseURI).toString() : `/${path}`;
+}
+const DEFAULT_3D_FONT_URL = publicFontUrl("helvetiker_regular.typeface.json");
+const DEFAULT_3D_BOLD_FONT_URL = publicFontUrl("helvetiker_bold.typeface.json");
 const TEXT_GEOMETRY_CACHE_ENTRIES = 32;
 const TEXT_GEOMETRY_CACHE_BYTES = 16 * 1024 * 1024;
 

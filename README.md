@@ -50,7 +50,9 @@ The student-facing interface is in Ukrainian. It was built for [EduProstir](http
 | `lesson7` | Фільтри | Put a clip on the timeline, apply Black & white or another effect, play |
 | `lesson8` | Готовий ролик | Put a clip on the timeline, export the video to a file |
 
-Open a lesson with `?lesson=<id>`, for example `index.html?lesson=lesson2`. The trainer creates a new 1920 × 1080 project and does not show the general editor tour.
+The trainer page without a lesson (`/video/`) shows the lesson list: a check mark on each passed lesson, the free mode (`?lesson=free`, the editor with no task) and sample files for the lessons ([`public/samples/`](apps/web/public/samples/README.md): two 8-second videos and a music file, made with FFmpeg filters). Open a lesson with `?lesson=<id>`, for example `index.html?lesson=lesson2`. The trainer creates a new 1920 × 1080 project and does not show the general editor tour. A passed lesson links to the next lesson and to the list.
+
+Passed lessons are kept in the browser (`localStorage`, key `edu-video-done`). On eduprostir.com a signed-in student also keeps them in the account (`PUT /api/student/trainer-solved` with the trainer `video`), so the class teacher sees them ([`solved.ts`](apps/web/src/edu/lessons/solved.ts)). A guest keeps them only in the browser.
 
 Planned: tools that a lesson does not use will be grey.
 
@@ -96,7 +98,13 @@ The checks are in [`checks.ts`](apps/web/src/edu/lessons/checks.ts). A new check
 
 ## Embedding
 
-Build the trainer and put `apps/web/dist/` on your server (for example under `/video/`). Show it in an iframe or open it in a new tab:
+Build the trainer with the path it will have on your server, then put `apps/web/dist/` there:
+
+```bash
+EDU_VIDEO_BASE=/video/ pnpm build   # without EDU_VIDEO_BASE the trainer is at the web root
+```
+
+Show it in an iframe or open it in a new tab:
 
 ```html
 <iframe src="/video/?lesson=lesson1" allow="fullscreen; cross-origin-isolated" style="width:100%;height:720px;border:0"></iframe>

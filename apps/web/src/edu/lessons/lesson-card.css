@@ -94,3 +94,30 @@
     animation: none;
   }
 }
+
+.edu-lesson-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.edu-lesson-links a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.edu-lesson-links a.edu-lesson-next {
+  border-color: #3b82f6;
+  background: #1d4ed8;
+  color: #f1f5f9;
+}
+
+.edu-lesson-links a:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
