@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { EduFeatures } from "../edu/features";
 
 interface ServiceWorkerStatus {
   supported: boolean;
@@ -298,6 +299,10 @@ const serviceWorkerManager = new ServiceWorkerManager();
  * Register service worker on app startup
  */
 export async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
+  // EduProstir: no service worker on the site (edu/features.ts).
+  if (!EduFeatures.offlineCache) {
+    return null;
+  }
   if (typeof window !== "undefined" && window.openreel?.platform === "desktop") {
     return null;
   }

@@ -29,6 +29,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson1",
     title: "Знайомство з редактором",
+    summary: "Імпорт відео, шкала часу й перегляд.",
     steps: [
       {
         id: "import",
@@ -56,6 +57,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson2",
     title: "Розрізаємо і прибираємо зайве",
+    summary: "Розрізай кліп ножем і видали зайву частину.",
     steps: [
       {
         id: "place",
@@ -83,6 +85,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson3",
     title: "Плавні переходи",
+    summary: "Два кліпи поспіль і плавний перехід між ними.",
     steps: [
       {
         id: "two-clips",
@@ -104,6 +107,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson4",
     title: "Титри",
+    summary: "Напис українською поверх відео.",
     steps: [
       placeVideo,
       {
@@ -126,6 +130,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson5",
     title: "Музика і гучність",
+    summary: "Фонова музика, тихіша за відео.",
     steps: [
       placeVideo,
       {
@@ -148,6 +153,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson6",
     title: "Швидко і повільно",
+    summary: "Пришвидшене й уповільнене відео.",
     steps: [
       placeVideo,
       {
@@ -163,6 +169,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson7",
     title: "Фільтри",
+    summary: "Чорно-білий фільтр та інші ефекти.",
     steps: [
       placeVideo,
       {
@@ -178,6 +185,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "lesson8",
     title: "Готовий ролик",
+    summary: "Збережи змонтований ролик у файл MP4.",
     steps: [
       placeVideo,
       {
@@ -193,4 +201,10 @@ export const lessons: readonly Lesson[] = [
 
 export function findLesson(id: string): Lesson | undefined {
   return lessons.find((lesson) => lesson.id === id);
+}
+
+/** The lesson after this one in the list, or none after the last lesson. */
+export function nextLesson(id: string): Lesson | undefined {
+  const index = lessons.findIndex((lesson) => lesson.id === id);
+  return index < 0 ? undefined : lessons[index + 1];
 }

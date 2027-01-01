@@ -12,7 +12,8 @@ import { compositionIdFromHash } from "./services/linked-comp-protocol";
 import { segmentWorkerFromHash } from "./services/export-queue/segment-worker-protocol";
 import { initWebI18n } from "./i18n/init";
 import { followLanguageDictionary } from "@openreel/i18n/translate";
-import { prepareLessonRoute } from "./edu/lessons/launch";
+import { prepareLessonRoute, showsLessonList } from "./edu/lessons/launch";
+import { LessonList } from "./edu/lessons/LessonList";
 
 performance.mark("openreel:entry");
 // EduProstir: a lesson link opens a new empty project.
@@ -107,7 +108,11 @@ async function renderApplication(): Promise<void> {
   // React hold the resolved content back until 300 ms after the fallback appeared,
   // which showed up as ~250 ms of dead time between chunk arrival and the welcome
   // screen on a cold launch.
-  let application: React.ReactNode = <App />;
+  // EduProstir: the trainer page with no lesson and no editor route shows the lesson list.
+  // The E2E build keeps the editor at the web root: the upstream tests open "/" and expect the editor.
+  const isE2E = import.meta.env.VITE_OPENREEL_E2E === "1";
+  let application: React.ReactNode =
+    !isDesktop && !isE2E && showsLessonList(window.location.search, window.location.hash) ? <LessonList /> : <App />;
   if (isDesktop) {
     const loadDesktopApp = () => import("./desktop/DesktopApp");
     // A failed chunk fetch must not leave a blank window: retry once, then fall back to the

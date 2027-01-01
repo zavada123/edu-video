@@ -11,7 +11,7 @@ vi.mock("../components/editor/ProjectSwitcher", () => ({ProjectSwitcher: ({trigg
 
 describe("EduProstir features", () => {
   it("keeps every outside-service feature off", () => {
-    expect(EduFeatures).toEqual({ai: false, collaboration: false, stock: false});
+    expect(EduFeatures).toEqual({ai: false, collaboration: false, stock: false, offlineCache: false});
   });
 
   it("hides the AI button in the phone editor", () => {

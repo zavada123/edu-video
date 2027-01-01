@@ -10,6 +10,13 @@ import { ffmpegCorePlugin } from "./vite-plugins/ffmpeg-core";
 const isDesktop = process.env.OPENREEL_DESKTOP === "1";
 
 /**
+ * EduProstir: the site serves the trainer under a path of its own (`EDU_VIDEO_BASE=/video/ pnpm build`).
+ * Vite puts the base in front of the built files and of the public files named in index.html and CSS; the code
+ * resolves the other files against `document.baseURI`. Without the variable the trainer is at the web root.
+ */
+const webBase = process.env.EDU_VIDEO_BASE ?? "/";
+
+/**
  * Desktop: the small @openreel/ui components the welcome entry does not use (dialog, dropdown-menu, tabs, slider, toggle, card,
  * input, ...) are shared by the editor and by lazy panels. Each is tiny, so Rollup folded every one into whichever lazy chunk
  * it fell next to (the collaboration session, the watch-folder panel, the plugin manager, the tour, the AI connection status),
@@ -42,7 +49,7 @@ function desktopHtmlPlugin() {
 }
 
 export default defineConfig({
-  base: isDesktop ? "./" : "/",
+  base: isDesktop ? "./" : webBase,
   plugins: [react(), desktopHtmlPlugin(), stripFfmpegPlugin(isDesktop), pruneFontsPlugin(isDesktop), desktopPreloadPlugin(isDesktop), ortRuntimePlugin(), ffmpegCorePlugin(isDesktop)],
   assetsInclude: ["**/*.wasm"],
   resolve: {

@@ -55,5 +55,7 @@ export interface LessonStep {
 export interface Lesson {
   readonly id: string;
   readonly title: string;
+  /** One line for the lesson list: what the student learns. */
+  readonly summary: string;
   readonly steps: readonly LessonStep[];
 }
